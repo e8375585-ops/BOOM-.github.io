@@ -1,0 +1,40 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>القنبلة</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#05050c"><link rel="icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#05050c;color:#fff;font:19px/1.6 Tahoma,system-ui,sans-serif;text-align:center;display:flex;flex-direction:column;padding:14px}
+.frame{flex:1;width:100%;max-width:460px;margin:auto;padding:4px;border-radius:26px;background:linear-gradient(120deg,#f05,#0f8,#08f,#c0f,#f05);background-size:300% 300%;animation:rgb 4s linear infinite;box-shadow:0 0 35px #80f8;display:flex}
+main{flex:1;background:#0b0b18;border-radius:22px;padding:20px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+h1{margin:0;font-size:3rem;text-shadow:-3px 0 #0ff,3px 0 #f0f}.bomb{font-size:6rem;animation:beat var(--s,.8s) infinite}
+button,textarea{font:inherit;border-radius:14px;padding:14px;background:#14142b;color:#fff;border:2px solid #0ff}button{font-weight:bold;box-shadow:0 0 16px #0ff8;cursor:pointer}
+.task{font-size:1.6rem;font-weight:bold}footer{padding-top:12px;color:#0ff;text-shadow:0 0 8px #0ff}
+.boom{animation:shake .12s 8}
+@keyframes rgb{to{background-position:300% 0}}@keyframes beat{50%{transform:scale(1.18)}}@keyframes shake{25%{transform:translate(-12px,6px)}75%{transform:translate(12px,-6px)}}
+</style></head><body><div class="frame"><main id="m"></main></div><footer id="by"></footer><script>
+const AUTHOR='AHMED S3ALEKO';
+const C={
+'⚽ كورة':'لاعب مصري|لاعب عالمي|نادي مصري|نادي أوروبي|منتخب|مدرب|حارس مرمى|مهاجم|مدافع|معلق كورة|استاد|حاجة في الملعب|بطولة|لاعب معتزل|كلمة بتتقال في الماتش',
+'🎬 أفلام وأغاني':'فيلم مصري|مسلسل|ممثل|ممثلة|مغني|مغنية|اسم أغنية|كارتون|برنامج|فيلم أجنبي|شخصية في مسلسل|مخرج|مسرحية|آلة موسيقية|فرقة غنائية',
+'🍔 أكل وشرب':'أكلة مصرية|حلويات|مشروب|فاكهة|خضار|جبنة|ساندويتش|أكلة شارع|حاجة في التلاجة|بهار|نوع عصير|أكلة أجنبية|حاجة في الفطار|حاجة مقرمشة|طبخة بالفرن',
+'🌍 أماكن':'دولة|عاصمة|محافظة|مدينة مصرية|منطقة في القاهرة|مكان تتفسح فيه|معلم سياحي|بحر أو نهر|محل في أي شارع|مكان في المدرسة|أوضة أو ركن في البيت|مكان فيه زحمة|مصيف|مكان هادي|مكان بتدخله بتذكرة',
+'🧠 منوعات':'حيوان|طائر|اسم ولد|اسم بنت|مهنة|لبس|حاجة في المطبخ|حاجة في العربية|تطبيق|لعبة|ماركة|جزء من الجسم|أداة مدرسية|حاجة بالكهربا|وسيلة مواصلات'};
+const rules=[''];for(const h of 'أبتجحخدرزسشصطعفقكلمنهوي')rules.push(` — تبدأ بحرف «${h}»`,` — فيها حرف «${h}»`,` — من غير حرف «${h}»`);
+let chosen=new Set(),hard=false;
+const EASY={'⚽ كورة':'لاعب في الأهلي|لاعب في الزمالك|لاعب في منتخب مصر|لاعب في ليفربول|لاعب في ريال مدريد|لاعب في برشلونة|لاعب برازيلي|لاعب أرجنتيني|نادي إنجليزي|نادي إسباني|نادي في الدوري المصري|منتخب عربي|منتخب أفريقي|مركز في الملعب|حاجة الحكم بيعملها|حاجة الجمهور بيعملها|لون تيشيرت فريق|لاعب لابس رقم 10|لاعب أشول|لاعب اعتزل|حاجة اللاعب بيلبسها|طريقة تجيب بيها جول'};
+let dares=['قلّد مدرس أو مدير','غنّي مقطع بصوت أوبرا','اعمل إعلان لأقرب حاجة جنبك','امشي زي عارض أزياء','احكي نكتة ولو محدش ضحك احكي تانية','اتكلم فصحى لحد الجولة الجاية'];
+const m=document.getElementById('m');document.getElementById('by').textContent='🎮 تصميم وتنفيذ: '+AUTHOR;
+let ac,timer,end,total,deck=[];
+function el(t,x,c){const e=document.createElement(t);e.textContent=x||'';if(c)e.className=c;return e}
+function btn(x,f){const b=el('button',x);b.onclick=f;return b}
+function beep(f,d,type){try{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.3,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch{}}
+function home(){const t=el('textarea');t.rows=4;t.value=dares.join('\n');
+m.replaceChildren(el('div','💣','bomb'),el('h1','القنبلة'),el('p','جاوب بصوت عالي ومرّر الموبايل قبل ما تنفجر'),el('p','دوس على النوع اللي عايزه (من غير اختيار = الكل):'),picker(),el('p','الأحكام (عدّلوها براحتكم):'),t,btn('ابدأ 🔥',()=>{const d=t.value.split('\n').map(s=>s.trim()).filter(Boolean);if(d.length)dares=d;start()}))}
+function start(){try{ac=ac||new AudioContext();ac.resume()}catch{}total=20000+Math.random()*30000;end=Date.now()+total;play();tick()}
+function fill(){deck=[];for(const k of chosen.size?chosen:Object.keys(C)){const list=[...C[k].split('|'),...(EASY[k]?EASY[k].split('|'):[])];for(const t of list)if(hard)for(const x of rules)deck.push('قول '+t+x,'قول اتنين: '+t+x);else deck.push('قول '+t)}}
+function next(){if(!deck.length)fill();const i=Math.random()*deck.length|0,q=deck[i];deck[i]=deck[deck.length-1];deck.pop();return q}
+function picker(){const box=el('div');box.style.cssText='display:flex;flex-wrap:wrap;gap:8px;justify-content:center';for(const k in C){const b=btn(k,()=>{chosen.has(k)?chosen.delete(k):chosen.add(k);deck=[];mark()}),mark=()=>{const on=chosen.has(k);b.style.opacity=on?1:.35;b.setAttribute('aria-pressed',on)};mark();box.append(b)}const h=btn('',()=>{hard=!hard;deck=[];set()}),set=()=>h.textContent=hard?'المستوى: صعب 🔥':'المستوى: سهل 😎';set();box.append(h);return box}
+function play(){const q=el('p',next(),'task');m.replaceChildren(el('div','💣','bomb'),q,btn('جاوبت، مرّر ⏩',()=>q.textContent=next()),btn('صعب، غيّره 🔄',()=>q.textContent=next()))}
+function tick(){const left=end-Date.now();if(left<=0)return boom();const gap=150+850*left/total;m.style.setProperty('--s',gap+'ms');beep(900,.06,'square');timer=setTimeout(tick,Math.min(gap,left))}
+function boom(){beep(70,1.4,'sawtooth');navigator.vibrate?.([300,100,500]);m.classList.add('boom');
+m.replaceChildren(el('div','💥','bomb'),el('h1','بوووم!'),el('p','اللي الموبايل في إيده حكمه:'),el('p',dares[Math.random()*dares.length|0],'task'),btn('جولة تانية',()=>{m.classList.remove('boom');start()}),btn('القائمة الرئيسية',()=>{m.classList.remove('boom');home()}))}
+home();
+if("serviceWorker" in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("sw.js");
+</script></body></html>
